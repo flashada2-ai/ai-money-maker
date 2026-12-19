@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A guide to common Thai street food: what each dish is, its usual allergens and spice, and a Thai order card to show the vendor. With an AI assistant.">
+    <title>Thai Street Food Guide</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="#">Thai Street Food <span>Guide</span></a>
+      <nav aria-label="Main navigation"><a href="#dishes">Dishes</a><a href="#card">Order card</a><a href="#saved">Saved cards</a><a href="#assistant">Ask the guide</a></nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">อาหารริมทาง · Street food</p>
+        <h1 id="welcome">Order Thai street food with confidence.</h1>
+        <p>Find out what a dish is, what it usually contains and how spicy it is. Then build an order card in Thai, with your spice level and allergies, and show it to the vendor.</p>
+        <p id="guide-warning" class="warning">Recipes vary from vendor to vendor. This guide describes how a dish is usually made, not what a particular stall uses. With a food allergy, show the allergy line of your order card and check with the vendor before you eat.</p>
+      </section>
+      <div class="layout">
+        <section id="dishes" aria-labelledby="dishes-heading">
+          <h2 id="dishes-heading">Dishes</h2>
+          <form id="filters" class="filters" aria-label="Filter dishes">
+            <label for="filter-category">Type</label>
+            <select id="filter-category">
+              <option value="any">All types</option>
+            </select>
+            <label for="filter-vegetarian">Vegetarian</label>
+            <select id="filter-vegetarian">
+              <option value="any">Any</option>
+              <option value="yes_or_on_request">Vegetarian or on request</option>
+              <option value="yes">Vegetarian as usually made</option>
+            </select>
+            <label for="filter-spice">Spice up to</label>
+            <select id="filter-spice">
+              <option value="3">Very spicy</option>
+              <option value="2">Medium</option>
+              <option value="1">Mild</option>
+              <option value="0">Not spicy</option>
+            </select>
+            <fieldset id="filter-allergens" class="checks">
+              <legend>Leave out dishes with</legend>
+            </fieldset>
+          </form>
+          <p id="dish-count" class="muted" role="status"></p>
+          <div id="dish-list" class="dish-list"></div>
+          <noscript>Please enable JavaScript to see the dishes and build an order card.</noscript>
+        </section>
+        <aside id="card" class="card" aria-labelledby="card-heading">
+          <h2 id="card-heading">Your order card</h2>
+          <p id="card-empty">Your card is empty. Add a dish to start.</p>
+          <ul id="card-lines" class="card-lines"></ul>
+          <label for="card-mode">Eat here or take away</label>
+          <select id="card-mode"></select>
+          <fieldset id="card-allergies" class="checks">
+            <legend>I am allergic to</legend>
+          </fieldset>
+          <p id="card-warning" class="warning" role="status"></p>
+          <h3>In Thai, for the vendor</h3>
+          <pre id="card-thai" class="thai-text" lang="th"></pre>
+          <h3>What it says</h3>
+          <pre id="card-english" class="english-text"></pre>
+          <div class="card-buttons">
+            <button id="card-finalize" type="button">Finalize card</button>
+            <button id="card-clear" type="button" class="secondary">Clear card</button>
+          </div>
+          <p class="muted">Finalizing saves the card in this browser with a number and locks it. It is not sent to anyone.</p>
+          <p id="card-message" role="status"></p>
+        </aside>
+      </div>
+      <section id="saved" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved cards</h2>
+        <p id="saved-empty">No saved cards yet.</p>
+        <ul id="saved-list" class="saved-list"></ul>
+        <button id="saved-delete" type="button" class="secondary">Delete saved cards</button>
+      </section>
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask the Thai Street Food Guide</h2>
+        <p>Ask what a dish is, which dishes suit your diet or allergies, or ask it to build and finalize your order card in Thai.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="show-card" class="show-card" aria-labelledby="show-card-title">
+      <h2 id="show-card-title">Order card</h2>
+      <pre id="show-card-text" lang="th"></pre>
+      <button id="show-card-close" type="button">Close</button>
+    </dialog>
+    <footer>
+      <p>A general guide, not medical advice. No shops, prices or reviews: dishes are described as they are usually made in Thailand.</p>
+    </footer>
+  </body>
+</html>

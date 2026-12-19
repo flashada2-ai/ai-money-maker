@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "thai_street_food_guide",
+      "front_man": "street_food_guide",
+      "aliases": [
+        "thai_street_food_guide",
+        "street_food_guide"
+      ],
+      "url": "thai_street_food_guide"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
